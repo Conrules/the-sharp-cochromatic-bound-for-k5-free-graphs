@@ -1,0 +1,305 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+
+\newcommand{\zz}{\zeta}
+\newcommand{\cat}{\mathcal R(4,5,24)}
+
+\begin{document}
+
+\paperheading{The Sharp Cochromatic Bound for $K_5$-Free Graphs}{The Sharp Cochromatic Bound for K5-Free Graphs}
+
+\paperabstract{The cochromatic number $\zz(G)$ of a graph $G$ is the minimum number of cliques and independent sets in a partition of $V(G)$. We prove that every $K_5$-free graph $G$ of order $n$ satisfies $\chi(G)\le\lceil\frac{n}{4}\rceil+3$. As a consequence, $\chi(G)\le\zz(G)+3$, with equality for the join of two $5$-cycles. This determines the value of the function of Erd\H{o}s, Gimbel and Straight at five. Our proof uses a maximum packing of triangles in the complement and a computer verification of the remaining cases.}{cochromatic number, chromatic number, Ramsey graph, triangle packing}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let $\omega(G)$ and $\alpha(G)$ denote the clique number and the independence number of a graph $G$, respectively. The \emph{cochromatic number} $\zz(G)$ is the least number of parts in a partition of $V(G)$ such that each part induces a clique or an independent set. Since every proper coloring gives such a partition, $\zz(G)\le\chi(G)$. How large can the difference be if the clique number is bounded?
+
+For $t\ge3$, let
+\[
+ f(t)=\max\{\chi(G)-\zz(G): \omega(G)<t,\ G\not\cong K_{t-1}\}.
+\]
+Erd\H{o}s, Gimbel and Straight~\cite{EGS} proved that $f$ is finite, gave the values $f(3)=0$, $f(4)=1$, and exhibited graphs giving $f(5)\ge3$. Steiner~\cite{Steiner} reduced the computation of any fixed value of $f$ to a finite problem and singled out $f(5)$ for investigation.
+
+Steiner~\cite[Theorem~1.4]{Steiner} also disproved the conjecture that $\chi(G)\le\zz(G)+2$ for every $K_5$-free graph $G$ with $\zz(G)>3$. In this paper, we determine $f(5)$ by proving the following bound in terms of the order of $G$.
+
+\begin{theorem}\label{order}
+Every $K_5$-free graph $G$ of order $n$ satisfies $\chi(G)\le\lceil\frac{n}{4}\rceil+3$.
+\end{theorem}
+
+\begin{corollary}\label{sharp}
+Every $K_5$-free graph $G$ satisfies $\chi(G)\le\zz(G)+3$. In particular, $f(5)=3$.
+\end{corollary}
+\begin{proof}
+Take an optimal cochromatic partition with $a$ cliques and $b$ independent sets. The cliques together have at most $4a$ vertices. By \textbf{Theorem~\ref{order}} their union induces a graph colorable with $a+3$ colors. Giving each of the other $b$ parts a new color yields $\chi(G)\le a+b+3=\zz(G)+3$.
+
+For equality, join two copies of $C_5$ by all possible edges between them. The resulting graph has clique number four and chromatic number six. In each cycle take two disjoint edges and the remaining vertex. Combining corresponding parts across the join gives three cliques. Conversely, every clique has size at most four and every independent set lies in one cycle and has size at most two. Hence two parts cannot cover the ten vertices, and $\zz(G)=3$.
+\end{proof}
+
+\section{Reduction to Two Finite Lemmas}
+
+Let $\theta(F)$ denote the minimum number of cliques in a partition of $V(F)$. Then $\chi(G)=\theta(\overline G)$. The reduction to orders divisible by four in~\cite{KS} gives $3\le f(5)\le4$ and leaves open whether a $K_5$-free graph on $20$ or $24$ vertices can have chromatic number $9$ or $10$, respectively. We rule out both possibilities by means of the following two lemmas.
+
+\begin{lemma}\label{small}
+If $F$ is $K_4$-free with $\alpha(F)\le 4$, the following bounds hold.
+\[
+\begin{array}{c|rrrr}
+ |V(F)|&8&12&16&17\\ \hline
+ \theta(F)\text{ at most}&5&6&7&7
+\end{array}
+\]
+\end{lemma}
+\begin{lemma}\label{catalogue}
+Every $K_4$-free graph on 24 vertices with independence number at most four has a partition into eight triangles.
+\end{lemma}
+
+We prove \textbf{Lemma~\ref{small}} in Section~\ref{pack} by considering the graph left after deleting a maximum collection of vertex-disjoint triangles. For \textbf{Lemma~\ref{catalogue}} we use the classification of Angeltveit and McKay~\cite{AM,Mc} in Section~\ref{cert}.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{order}}]
+We may assume that $n=4a$ for some $a\ge1$, since adding isolated vertices up to order $4\lceil\frac{n}{4}\rceil$ leaves the asserted bound unchanged. We proceed by induction on $a$. The case $a=1$ is immediate. If $G$ has an independent set of size four, remove it, apply induction and restore the four vertices with one new color. This step works at every order under consideration, and it is always available for $n\ge25$ by $R(4,5)=25$~\cite{MR}.
+
+We may therefore suppose $n\le24$ and $\alpha(G)\le3$. The graph $F=\overline G$ is $K_4$-free with $\alpha(F)\le4$. The orders $8,12,16$ follow from \textbf{Lemma~\ref{small}}. At order 20 the graph $F$ has a triangle since $R(3,5)=14$ (the enumeration in Section~\ref{pack} also gives this value). Removing its three vertices leaves a 17-vertex graph to which \textbf{Lemma~\ref{small}} applies. Hence $\theta(F)\le1+7=8$. At order 24, \textbf{Lemma~\ref{catalogue}} even gives $\theta(F)=8$, one below the required bound.
+\end{proof}
+
+The use of the $17$-vertex case is confined to $\alpha(G)\le3$. We therefore need only the corresponding assertion for $K_4$-free complements.
+
+\section{A Maximum Packing of Triangles}\label{pack}
+
+Suppose $F$ is a counterexample to the bound $b$ in \textbf{Lemma~\ref{small}} at order $n$. Fix a maximum collection of $r$ disjoint triangles. Write $U$ for the remaining induced subgraph, and set
+\[
+                  u=n-3r,\qquad h=b+1-r .
+\]
+The graph $U$ is triangle-free, $\alpha(U)\le4$, and $\theta(U)\ge h$, since we can cover the removed vertices with $r$ cliques. Since $\theta(U)\le u$ and $R(3,5)=14$, we have $h\le u\le13$. For each packed triangle $T$ the graph on $U$ and $T$ must satisfy
+\begin{equation}\label{local}
+ \omega\le3,\qquad \alpha\le4,\qquad \theta\ge h+1,
+       \qquad\text{no two disjoint triangles}.
+\end{equation}
+The last condition follows by replacing $T$ in the packing. The bound on $\theta$ follows by restoring the other $r-1$ triangles.
+
+\subsection{The neighborhoods of the triangles}
+
+Let $A,B,C$ be the three neighborhoods in $U$ of the vertices of $T$. Each must meet every independent four-set of $U$, and this condition is sufficient for the independence bound in \eqref{local}, since $T$ is a clique.
+
+We give a criterion for the last condition in~\eqref{local}. In the following claim, $A,B,C$ are indexed by the vertices of $T$, so two of these sets may coincide.
+
+\begin{claim}\label{mask}
+Suppose that the graph induced by $V(U)\cup V(T)$ is $K_4$-free. It has no two disjoint triangles if and only if the following hold for every permutation of $A,B,C$.
+\begin{enumerate}[label=\textup{(\roman*)},topsep=2pt,itemsep=1pt,parsep=0pt]
+\item If $U[A]$ contains an edge, then $B\cap C=\varnothing$.
+\item Every edge of $U[A]$ meets every edge of $U[B]$.
+\end{enumerate}
+\end{claim}
+\begin{proof}
+Each triangle meets $T$ since $U$ is triangle-free. Thus, of two disjoint triangles, one meets $T$ in exactly one vertex. By symmetry, its other two vertices form an edge of $U[A]$. If the second triangle uses both remaining vertices of $T$, its third vertex lies in $B\cap C$. If it uses only one, its other two vertices form an edge of $U[B]$ or $U[C]$ disjoint from the first edge. Conversely, either violation gives two disjoint triangles, since every vertex in $B\cap C$ lies outside $A$ by $K_4$-freeness.
+\end{proof}
+
+At least one of $A,B,C$ is independent in $U$. Otherwise \textup{(i)} makes the three sets pairwise disjoint, contradicting \textup{(ii)}. We therefore enumerate unordered triples of neighborhoods, allowing repetitions, according to whether three, two or one of them are independent. With two independent sets these sets must be disjoint by \textup{(i)}. With only one, both others are disjoint from it and satisfy \textup{(ii)}. To exclude a $K_4$, we require $A\cap B\cap C=\varnothing$ and each pairwise intersection to be independent. These conditions suffice since $U$ is triangle-free. Finally, we test the bound on $\theta$ in~\eqref{local}.
+
+Take any two surviving triples $X=(X_1,X_2,X_3)$ and $Y=(Y_1,Y_2,Y_3)$ for the same $U$, allowing $X=Y$. Form both triangles and join position $i$ of the first to position $j$ of the second whenever
+\begin{equation}\label{force}
+                 \alpha\bigl(U-(X_i\cup Y_j)\bigr)\ge3.
+\end{equation}
+These edges are compulsory. Omitting one would create an independent five-set. Discard the pair if the forced graph already contains a $K_4$. No assumption about the other cross edges is needed.
+
+\subsection{The enumeration}
+
+\begin{proof}[Proof of \textbf{Lemma~\ref{small}}]
+
+The script \texttt{small\_cases.py} builds the possible remainders $U$ by adjoining one minimum-degree vertex at a time. Its neighborhood is independent and has size at most four. It must meet all independent four-sets already present. Removing any minimum-degree vertex proves completeness by induction. Graphs are identified only after a bijection preserving every adjacency is found. The counts at orders 0 through 14 are
+\[
+ 1,\ 1,\ 2,\ 3,\ 7,\ 13,\ 32,\ 71,\ 179,\ 290,\ 313,\ 105,\ 12,\ 1,\ 0.
+\]
+For the tests of $\theta$ we choose a vertex and recurse on deleting each clique containing it, decreasing the budget by one. We reject a nonempty state with more than three vertices per remaining clique. All graphs in this test are $K_4$-free.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{\hspace{1.4em}}rrr@{}}
+\toprule
+$n$&$b$&$r$&$u$&$h$&Remainders&Single triples&Pairs\\
+\midrule
+8 &5&0,1&8,5&6,5&0&0&0\\
+12&6&0,1,2&12,9,6&7,6,5&0&0&0\\
+16&7&1&13&7&1&0&0\\
+16&7&2&10&6&1&0&0\\
+16&7&3&7&5&1&0&0\\
+16&7&4&4&4&1&0&0\\
+17&7&2&11&6&105&1,303&0\\
+17&7&3&8&5&12&285&0\\
+17&7&4&5&4&4&31&1\\
+\bottomrule
+\end{tabular}
+\caption{Counts after the remainder, one-triangle and two-triangle tests. In the first two rows the counts are zero for each listed value of $r$. The table omits $u<h$ and $u>13$.}
+\end{table}
+
+
+Table~1 lists the numbers of remainders, triples and pairs that satisfy the respective conditions. For every row with $r\ge2$, any two triangles of a maximum packing must give a surviving pair. The only surviving pair consists of two copies of the same triple. Here $U$ consists of a three-leaf star with leaves $a,b,c$ and one isolated vertex. The triple is $(\{a\},\{b\},\{c\})$. Every pair of the four packed triangles must therefore consist of this same triple. Any two vertices attached to $a$ in distinct triangles are adjacent by \eqref{force}, using $b,c$ and the isolated vertex. Three such vertices together with $a$ give a $K_4$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.98cm,y=.84cm]
+\node[lab] at (1.3,2.18) {Remainder $U$};
+\draw[edge] (0,.22)--(1.2,1.12)--(2.4,.22) (1.2,1.12)--(1.2,.22);
+\foreach \x/\l in {0/b,1.2/c,2.4/a} \node[vtx,label=below:\small $\l$] at (\x,.22) {};
+\node[vtx] at (1.2,1.12) {};
+\node[vtx,label=below:\small $w$] at (3.6,1.5) {};
+\foreach \x/\i in {6.0/1,8.35/2,10.7/3}{
+ \draw[edge] (\x,.22)--(\x-.56,1.52)--(\x+.56,1.52)--cycle;
+ \node[vtx] at (\x-.56,1.52) {};\node[vtx] at (\x+.56,1.52) {};
+ \node[lab] at (\x,2.18) {$T_{\i}$};
+}
+\draw[imp] (2.4,.22)--(6,.22) (2.4,.22) to[bend right=13] (8.35,.22) (2.4,.22) to[bend right=20] (10.7,.22);
+\draw[col] (6,.22)--(10.7,.22) (6,.22) to[bend left=13] (10.7,.22);
+\foreach \x in {6,8.35,10.7}\node[cold] at (\x,.22) {};
+\node[hot] at (2.4,.22) {};
+\end{tikzpicture}
+\caption{Only edges needed for the contradiction are highlighted. The three teal vertices see $a$ and miss the independent set $\{b,c,w\}$.}
+\end{figure}
+
+This contradicts the assumption that $F$ is $K_4$-free and completes the proof.
+\end{proof}
+
+\section{A Triangle Factor at Order 24}\label{cert}
+
+Angeltveit and McKay~\cite[Theorem~2.1]{AM} completed the classification of the 24-vertex graphs without a $K_4$ or an independent five-set. There are exactly $352{,}366$ isomorphism classes. We take one graph from each class in the order of McKay's file \texttt{r45\_24.g6}~\cite{Mc}.
+
+\begin{proof}[Proof of \textbf{Lemma~\ref{catalogue}}]
+For each graph in the catalog, we choose a vertex of minimum degree and try the triangles containing it in turn. After removing such a triangle we repeat this procedure on the remaining graph until no vertices remain or no further choice is possible. In the latter case we return to the preceding choice. This gives a triangle factor in every case.
+
+The supplementary file \texttt{factors.txt.gz} has one record per graph after decompression. Each record is a permutation of the letters A through X, indexing vertices $0,\ldots,23$. Consecutive groups of three are the triangles. For example, the first record gives
+\[
+ \texttt{AKL}\quad\texttt{EDF}\quad\texttt{NCH}\quad\texttt{MBJ}\quad
+ \texttt{VIU}\quad\texttt{XOQ}\quad\texttt{SRW}\quad\texttt{GPT}.
+\]
+We check the permutation condition and each of the three edges of every triple directly in the input. For $i<j$ the bit position is $\binom{j}{2}+i$ in the graph6 data after the order character, starting from bit zero. The data characters minus 63 encode six bits each, most significant bit first. All $352{,}366$ permutations and all $8{,}456{,}784$ required edge incidences pass. This verifies the assertion on every member of the catalog.
+\end{proof}
+
+The supplementary programs \texttt{small\_cases.py} and \texttt{verify\_factors.py} reproduce Table~1 and check the factors against McKay's catalog, respectively. The second program also generates the factors. The verification uses only the permutations and the original graph data.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{AM} V. Angeltveit and B.~D. McKay, \Doi{10.1002/jgt.22235}{$R(5,5)\le48$}, \emph{J. Graph Theory} \textbf{89} (2018), 5--13. \href{https://arxiv.org/pdf/1703.08768\#page=2}{Theorem~2.1}.
+\bibitem{EGS} P. Erd\H{o}s, J. Gimbel and H.~J. Straight, \Doi{10.1016/S0195-6698(13)80123-0}{Chromatic number versus cochromatic number in graphs with bounded clique number}, \emph{European J. Combin.} \textbf{11} (1990), 235--240.
+\bibitem{KS} \texttt{kylemath/GraphColourDeductiveSolver}, \href{https://github.com/kylemath/GraphColourDeductiveSolver/blob/6fa584f7e711897d613f769ebc29a1748c2f393e/NewIdeas/active_spine/erdos_coloring_frontiers/cochromatic_p15/RESULTS_SUMMARY.md}{Front A results}, Section~3 on $f(5)$, GitHub, revision \texttt{6fa584f}, accessed 22 December 2026.
+\bibitem{Mc} B.~D. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Ramsey graphs}, Combinatorial Data, Australian National University, file \texttt{r45\_24.g6}, accessed 22 December 2026.
+\bibitem{MR} B.~D. McKay and S.~P. Radziszowski, \Doi{10.1002/jgt.3190190304}{$R(4,5)=25$}, \emph{J. Graph Theory} \textbf{19} (1995), 309--322.
+\bibitem{Steiner} R. Steiner, \Doi{10.1137/24M1715180}{On the difference between the chromatic and cochromatic number}, \emph{SIAM J. Discrete Math.} \textbf{39} (2025), 2268--2274. \href{https://arxiv.org/abs/2408.02400}{arXiv:2408.02400}.
+\end{thebibliography}
+\end{document}

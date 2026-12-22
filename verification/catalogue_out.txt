@@ -1,0 +1,4 @@
+Input SHA-256 83ca4028f206b2fa4315ef219b8c2c57c7835209673dd8183d8fb4353bd4fdd0
+Verified 352366 partitions into eight triangles.
+Checked 8456784 edge incidences.
+Certificate SHA-256 (uncompressed) 1cdd883e345589f325c48cae607c39c3d73341daa9069597df14dd3e405deacd
